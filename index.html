@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIP Secure Verification</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    background:
+    radial-gradient(circle at top, #31246a, transparent 45%),
+    linear-gradient(135deg,#070b1d,#11152e,#1b103b);
+    color: white;
+    padding: 20px;
+}
+
+.card {
+    width: 100%;
+    max-width: 410px;
+    padding: 35px 28px;
+    text-align: center;
+    border: 1px solid rgba(173,130,255,.4);
+    border-radius: 25px;
+    background: rgba(255,255,255,.07);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 45px rgba(132,75,255,.25);
+    animation: appear .8s ease;
+}
+
+@keyframes appear {
+    from {opacity:0; transform:translateY(30px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+.logo {
+    width: 95px;
+    height: 95px;
+    margin: auto;
+    border-radius: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg,#a855f7,#5425b9);
+    box-shadow: 0 0 35px #873cff;
+}
+
+.logo svg {
+    width: 57px;
+    height: 57px;
+}
+
+.brand {
+    margin-top: 18px;
+    color: #c4a5ff;
+    letter-spacing: 5px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+h1 {
+    margin-top: 25px;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    color: #b8b8d2;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+.input-box {
+    margin-top: 30px;
+}
+
+input {
+    width: 100%;
+    padding: 18px 10px;
+    border-radius: 13px;
+    border: 1px solid #8055d9;
+    outline: none;
+    background: rgba(10,12,35,.8);
+    color: white;
+    font-size: 26px;
+    text-align: center;
+    letter-spacing: 12px;
+    transition: .3s;
+}
+
+input:focus {
+    border-color: #d8b4fe;
+    box-shadow: 0 0 20px #8244db;
+}
+
+input::placeholder {
+    color: #77738e;
+}
+
+.timer-box {
+    margin: 25px 0;
+    padding: 15px;
+    border-radius: 12px;
+    background: rgba(138,92,246,.12);
+    border: 1px solid rgba(168,85,247,.25);
+}
+
+.timer-title {
+    font-size: 12px;
+    color: #aaa6c6;
+}
+
+#timer {
+    display: block;
+    margin-top: 6px;
+    font-size: 26px;
+    color: #d8b4fe;
+    font-weight: bold;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    background: linear-gradient(90deg,#7c3aed,#c026d3);
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 5px 25px rgba(147,51,234,.35);
+    transition: .3s;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px #8535db;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.attempt {
+    margin: 20px 0;
+    font-size: 13px;
+    color: #c4b5fd;
+}
+
+#message {
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.footer {
+    margin-top: 30px;
+    font-size: 11px;
+    color: #85819f;
+    letter-spacing: 1px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="logo">
+        <svg viewBox="0 0 100 100" fill="none">
+            <path d="M50 8 L84 22 V48
+            C84 69 70 85 50 94
+            C30 85 16 69 16 48 V22 Z"
+            stroke="white" stroke-width="5"/>
+            <rect x="34" y="43" width="32"
+            height="27" rx="6"
+            stroke="white" stroke-width="4"/>
+            <path d="M40 43 V34
+            A10 10 0 0 1 60 34 V43"
+            stroke="white" stroke-width="4"/>
+            <circle cx="50" cy="55" r="3" fill="white"/>
+        </svg>
+    </div>
+
+    <div class="brand">VIP SECURITY</div>
+
+    <h1>Verify Your Identity</h1>
+
+    <p class="subtitle">
+        Welcome to our secure verification system.
+        Please enter your 6-digit OTP code.
+    </p>
+
+    <div class="input-box">
+        <input
+        type="password"
+        id="otp"
+        maxlength="6"
+        inputmode="numeric"
+        placeholder="••••••">
+    </div>
+
+    <div class="timer-box">
+        <div class="timer-title">OTP EXPIRES IN</div>
+        <span id="timer">60:00</span>
+    </div>
+
+    <div class="attempt">
+        Attempts Remaining:
+        <b id="attempts">3</b>
+    </div>
+
+    <button id="verifyBtn" onclick="verifyOTP()">
+        VERIFY NOW →
+    </button>
+
+    <div id="message"></div>
+
+    <div class="footer">
+        🔒 SECURE • PRIVATE • PROTECTED
+    </div>
+
+</div>
+
+<script>
+
+const correctOTP = "123456";
+
+let attempts = 3;
+let timeLeft = 3600;
+let verified = false;
+let expired = false;
+
+const otpInput = document.getElementById("otp");
+const verifyBtn = document.getElementById("verifyBtn");
+const message = document.getElementById("message");
+
+function verifyOTP() {
+
+    if (verified || expired || attempts <= 0) return;
+
+    if (!/^\d{6}$/.test(otpInput.value)) {
+        message.style.color = "#fbbf24";
+        message.innerText = "⚠️ Enter a valid 6-digit OTP!";
+        return;
+    }
+
+    if (otpInput.value === correctOTP) {
+
+        verified = true;
+
+        message.style.color = "#4ade80";
+        message.innerText = "✓ Verification Successful!";
+
+        otpInput.disabled = true;
+        verifyBtn.disabled = true;
+
+    } else {
+
+        attempts--;
+
+        document.getElementById("attempts").innerText = attempts;
+
+        otpInput.value = "";
+
+        message.style.color = "#fb7185";
+        message.innerText = "✕ Incorrect OTP!";
+
+        if (attempts === 0) {
+            message.innerText = "🚫 Maximum attempts reached!";
+            otpInput.disabled = true;
+            verifyBtn.disabled = true;
+        }
+    }
+}
+
+setInterval(() => {
+
+    if (verified || expired || attempts <= 0) return;
+
+    timeLeft--;
+
+    let min = Math.floor(timeLeft / 60);
+    let sec = timeLeft % 60;
+
+    document.getElementById("timer").innerText =
+        String(min).padStart(2,"0") + ":" +
+        String(sec).padStart(2,"0");
+
+    if (timeLeft <= 0) {
+
+        expired = true;
+
+        message.style.color = "#fb7185";
+        message.innerText = "⌛ OTP Expired!";
+
+        otpInput.disabled = true;
+        verifyBtn.disabled = true;
+    }
+
+}, 1000);
+
+</script>
+
+</body>
+  </html>
+  
